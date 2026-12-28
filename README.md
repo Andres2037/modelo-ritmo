@@ -30,3 +30,28 @@ clavar una marca al segundo.
   no se comparan tal cual, porque cada uno va en su unidad (por metro,
   por km, por pulsación); hay que multiplicarlos por cuánto varía de
   verdad cada variable.
+
+## Práctica puente: el segundo modelo (árboles y bosque)
+
+Mismo problema, mismos datos y el mismo examen (36 salidas para entrenar
+y 12 para probar). Se comparan cinco formas de predecir el ritmo:
+
+| Modelo | MAE en prueba (min/km) |
+| --- | --- |
+| Siempre la media | 1,05 |
+| Regresión lineal | 0,32 |
+| Árbol de decisión sin límite | 0,34 |
+| Árbol con max_depth=3 | 0,30 |
+| Bosque aleatorio (100 árboles) | 0,27 |
+
+El detalle está en `practica-puente-segundo-modelo.ipynb`, ejecutado.
+
+### Qué aprendí
+
+El árbol sin límite saca 0,0 de error en entrenamiento porque memoriza
+las carreras, y en el examen real cae a 0,34: eso es sobreajuste. Al
+limitarlo (max_depth=3) su error de entrenamiento sube a 0,20, pero el
+de prueba mejora a 0,30 y gana a la regresión lineal. El bosque, que
+promedia 100 árboles, es el mejor en datos nuevos: 0,27. No gana el
+modelo que más se ajusta a lo que ya vio; gana el que mejor acierta en
+lo que no ha visto.
